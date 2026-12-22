@@ -95,7 +95,9 @@
     "#jr-lp h1,#jr-lp h2,#jr-lp p,#jr-lp li,#jr-lp a,#jr-lp b{font-family:inherit;text-transform:none}",
     "#jr-lp h1{color:#fff;text-align:left}",
     "#jr-lp h2{text-align:left}",
+    "@media(max-width:1024px){#jr-lp .jr-top{justify-content:center}}",
     "#jr-lp p{text-align:left}",
+    "#jr-lp .jr-card h2,#jr-lp .jr-card>p{text-align:center}",
     "#jr-lp li{color:#fff}",
     "#jr-lp .jr-foot p{color:rgba(255,255,255,.75);font-size:13px;line-height:1.5}"
   ].join("\n");
@@ -131,6 +133,21 @@
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // GHL wraps custom code in padded, max-width boxes. Clear them so the page runs edge to edge.
+  function fullBleed(host) {
+    var full = {
+      "padding": "0", "margin": "0", "border": "0", "border-radius": "0", "box-shadow": "none",
+      "width": "100%", "max-width": "none", "min-width": "0", "background": "#0a0020"
+    };
+    for (var el = host; el && el !== document.documentElement; el = el.parentElement) {
+      for (var k in full) el.style.setProperty(k, full[k], "important");
+      if (el !== document.body && el.parentElement && /flex/.test(getComputedStyle(el.parentElement).display)) {
+        el.style.setProperty("flex", "1 1 100%", "important");
+      }
+    }
+    document.documentElement.style.setProperty("background", "#0a0020", "important");
   }
 
   function mount() {
@@ -172,6 +189,7 @@
     root.innerHTML = HTML.replace(/\{\{(\w+)\}\}/g, function (_, k) { return map[k]; });
     host.innerHTML = "";
     host.appendChild(root);
+    fullBleed(host);
 
     var s = document.createElement("script");
     s.src = "https://link.msgsndr.com/js/form_embed.js";
