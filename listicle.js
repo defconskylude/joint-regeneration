@@ -3,11 +3,14 @@
  *   <div id="joint-regeneration-listicle"></div><script src="https://defconskylude.github.io/joint-regeneration/listicle.js"></script>
  *
  * Match the headline to the ad with ?headline=Your+headline+here  No headline shows defaultHeadline.
+ * Put *stars* around words to underline them in red.
  */
 (function () {
   var CONFIG = {
     surveyId: "BbIMmRCN9DJoaI9AHElT",
-    defaultHeadline: "7 Questions to Ask If Your Hip or Shoulder Wakes You Up at Night",
+    defaultHeadline: "7 Questions to Ask If Your Hip or Shoulder *Wakes You Up at Night*",
+    // Photos for questions, by number: { 2: { img: "file-in-img-folder", alt: "what it shows" } }
+    photos: {},
     videos: [
       { vimeo: "1069071681", poster: "v-carlos", name: "Carlos, knee pain.", text: "At 66, he wanted to act before it got worse." },
       { vimeo: "1062982436?h=9150d889e6", poster: "v-james", name: "James, back pain.", text: "Surgery was “definitely not something I wanted to do.”" },
@@ -36,7 +39,14 @@
     "#jr-li b{font-weight:700}",
     "#jr-li .w{width:100%;max-width:700px;margin:0 auto;padding:0 20px}",
     "#jr-li .label{font-size:14px;color:#5f5870;padding-top:22px}",
-    "#jr-li h1{font-size:clamp(35px,6.2vw,56px);font-weight:900;line-height:1.07;letter-spacing:-.035em;color:#23104a;margin-top:14px;text-wrap:balance}",
+    "#jr-li h1{font-size:clamp(35px,6.2vw,56px);font-weight:900;line-height:1.17;letter-spacing:-.035em;color:#23104a;margin-top:14px;text-wrap:balance}",
+    "#jr-li h1 u{text-decoration:underline;text-decoration-color:#e0202b;text-decoration-thickness:.085em;text-underline-offset:.12em;text-decoration-skip-ink:none}",
+    "#jr-li .ba{margin:26px 0 0;padding:0}",
+    "#jr-li .ba>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
+    "#jr-li .ba>div>div{border-radius:14px;overflow:hidden;background:#23104a}",
+    "#jr-li .ba img{display:block;width:100%;height:auto;aspect-ratio:7/8;object-fit:cover}",
+    "#jr-li .ba b{display:block;color:#fff;text-align:center;font-size:clamp(15px,2.6vw,19px);line-height:1.3;padding:11px 6px}",
+    "#jr-li .ba figcaption{font-size:14px;line-height:1.4;color:#5f5870;margin-top:8px}",
     "#jr-li .dek{font-size:21px;line-height:1.5;color:#4b4359;margin-top:18px}",
     "#jr-li .intro{margin-top:26px;padding-bottom:14px}",
     "#jr-li .flow>*+*{margin-top:18px}",
@@ -131,6 +141,7 @@
     "<p class=\"label\">Advertisement &nbsp;|&nbsp; 5-minute read</p>",
     "<h1>{{H1}}</h1>",
     "<p class=\"dek\">Two or three of these you may already know. Number 4 is the one to read before your next shot.</p>",
+    "<figure class=\"ba\"><div><div><img src=\"{{BASE}}img/li-before.webp\" width=\"560\" height=\"640\" decoding=\"async\" alt=\"Older woman bent forward, holding her sore hip\"><b>Living around it</b></div><div><img src=\"{{BASE}}img/li-after.webp\" width=\"560\" height=\"640\" decoding=\"async\" alt=\"The same woman smiling as she talks with a provider\"><b>Getting answers</b></div></div><figcaption>Images are for illustration and don’t show actual patients.</figcaption></figure>",
     "<div class=\"intro flow\"><p>If your hip or shoulder hurts, you’ve probably been handed a lot of answers. Rest it. Ice it. Take something. Wait and see.</p>",
     "<p>This page is different. It’s seven questions. They’ll help you work out what’s going on, what your treatment options are (surgical and not), and what to ask before you pick one.</p>",
     "<p>Start with last night.</p></div>",
@@ -258,7 +269,7 @@
 
     var map = {
       BASE: BASE,
-      H1: esc(readHeadline(params.get("headline")).replace(/[|\n]+/g, " ").replace(/ +/g, " ")),
+      H1: esc(readHeadline(params.get("headline")).replace(/[|\n]+/g, " ").replace(/ +/g, " ")).replace(/\*([^*]+)\*/g, "<u>$1</u>").replace(/\*/g, ""),
       CHECKS: CONFIG.checks.map(function (b) { return "<li>" + CHECK + "<span>" + esc(b) + "</span></li>"; }).join(""),
       VIDEOS: CONFIG.videos.map(function (v) {
         return "<div><div class=\"jr-frame\">" + player(v, v.name.replace(/\.$/, "")) + "</div><p><b>" + esc(v.name) + "</b> " + esc(v.text) + "</p></div>";
@@ -278,6 +289,10 @@
     root.innerHTML = HTML.replace(/\{\{(\w+)\}\}/g, function (_, k) { return map[k]; });
     host.innerHTML = "";
     host.appendChild(root);
+    Object.keys(CONFIG.photos).forEach(function (n) {
+      var p = CONFIG.photos[n], h = root.querySelector('[data-q="' + n + '"] h2');
+      if (h) h.insertAdjacentHTML("afterend", "<div class=\"photo\" style=\"margin-top:18px\"><img data-lazy=\"" + BASE + "img/" + esc(p.img) + ".webp\" decoding=\"async\" alt=\"" + esc(p.alt) + "\"></div>");
+    });
     fullBleed(host);
     lazyLoad(root);
 

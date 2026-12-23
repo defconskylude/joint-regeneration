@@ -33,5 +33,7 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 ```
 
 - **Headline per ad:** `?headline=Your+headline+here`, same rules as the landing page.
+- **Red underline:** put stars around the words, e.g. `?headline=7+Questions+If+Your+Hip+*Wakes+You+Up*`.
+- **Question photos:** save to `img/` as webp, then list them in `CONFIG.photos`.
 - **Tracking:** the survey URL also gets `lp=listicle`. Add a hidden survey field with the query key `lp` to save it on the lead.
 - **Preview:** `7-questions/`
