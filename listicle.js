@@ -123,7 +123,7 @@
     "#jr-li .bar div{height:3px;background:#5a3f88;width:0;transition:width .25s}",
     "#jr-li .go{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 20px rgba(35,16,74,.16);transform:translateY(120%);visibility:hidden;transition:transform .25s,visibility .25s}",
     "#jr-li .go.on{transform:none;visibility:visible}",
-    "#jr-li .go a{display:block;max-width:440px;margin:0 auto;background:#ff7a00;color:#1b0b36;font-weight:800;font-size:18px;line-height:1.3;text-align:center;text-decoration:none;border-radius:12px;padding:15px 18px}",
+    "#jr-li .go a{display:block;max-width:640px;margin:0 auto;background:#c8480a;color:#fff;font-weight:800;font-size:17px;line-height:1.3;text-wrap:balance;text-align:center;text-decoration:none;border-radius:12px;padding:15px 18px}",
     "#jr-li a:focus-visible,#jr-li button:focus-visible{outline:3px solid #7b4fd0;outline-offset:3px}",
     "@media(max-width:860px){",
     "#jr-li{font-size:18px}",
@@ -166,7 +166,7 @@
     "<div class=\"card\" id=\"jr-survey\"><h3>See if regenerative therapy is worth exploring for your hip or shoulder.</h3><p>Answer a few quick questions below to request your free consultation. The team will reach out within one business day.</p><div class=\"survey\"></div><p class=\"end\">Free consultation. No obligation.</p></div>",
     "</div></section></main>",
     "<footer class=\"foot\"><div class=\"wide\"><p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p><p>The treatments offered at this clinic are not approved by the FDA to treat, cure, or prevent any disease or medical condition. Individual results may vary. Consult with our provider to determine if regenerative therapy is appropriate for your condition.</p><p>Stem cell notice required by Utah Law (§ 58-1-512): This health care practitioner performs one or more stem cell therapies that have not yet been approved by the United States Food and Drug Administration. You are encouraged to consult with your primary care provider before undergoing a stem cell therapy. <a href=\"https://regenerationutah.com/stem-cell-disclosure\">Full Stem Cell Disclosure</a></p></div></footer>",
-    "<div class=\"go\"><a href=\"#jr-survey\">See if it’s right for you</a></div>"
+    "<div class=\"go\"><a href=\"#jr-survey\">SEE IF REGENERATIVE THERAPY IS RIGHT FOR YOU IN MURRAY,&nbsp;UT</a></div>"
   ].join("\n");
 
   function esc(s) {
