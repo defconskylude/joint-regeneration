@@ -10,7 +10,7 @@
     defaultHeadline: "7 Questions to Ask If Your Hip or Shoulder Wakes You Up at Night",
     videos: [
       { vimeo: "1069071681", poster: "v-carlos", name: "Carlos, knee pain.", text: "At 66, he wanted to act before it got worse." },
-      { vimeo: "1069072200", poster: "v-howard", name: "Howard, knee pain.", text: "He was told he needed his knees replaced. He called that “the very, very last option.”" },
+      { vimeo: "1062982436?h=9150d889e6", poster: "v-james", name: "James, back pain.", text: "Surgery was “definitely not something I wanted to do.”" },
       { vimeo: "1062987712", poster: "v-amy", name: "Amy, thumb pain.", text: "She’s a nurse who didn’t want steroids or surgery." }
     ],
     checks: ["On Zoom or in person in Murray", "Three-month programs for hip and shoulder pain", "Flexible payment plans available"],
