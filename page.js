@@ -4,10 +4,12 @@
  *
  * Edit the copy in CONFIG, commit and push. GitHub Pages serves the new version within about 10 minutes.
  * Pick a version per ad with ?joint=<key> on the GHL page URL, e.g. ?joint=hip
+ * Set the headline per ad with ?headline=Which+side+is+it+tonight?  No headline shows defaultHeadline.
  */
 (function () {
   var CONFIG = {
     surveyId: "BbIMmRCN9DJoaI9AHElT",
+    defaultHeadline: "Is regenerative therapy for you?",
     cta: "Book Your Consultation",
     plan: "Flexible payment plans available.",
     bullets: [
@@ -20,22 +22,16 @@
     joints: {
       "hip-shoulder": {
         kicker: "Regenerative Therapy for Hip & Shoulder Pain",
-        h1: "Which side",
-        h1Accent: "is it tonight?",
         sub: "When hip or shoulder pain picks the side, nobody sleeps well. Explore your options with a 3-month regenerative therapy program.",
         card: "Find out if regenerative therapy is right for your hip or shoulder."
       },
       "hip": {
         kicker: "Regenerative Therapy for Hip Pain",
-        h1: "Which side",
-        h1Accent: "is it tonight?",
         sub: "When hip pain picks the side, nobody sleeps well. Explore your options with a 3-month regenerative therapy program.",
         card: "Find out if regenerative therapy is right for your hip."
       },
       "shoulder": {
         kicker: "Regenerative Therapy for Shoulder Pain",
-        h1: "Which side",
-        h1Accent: "is it tonight?",
         sub: "When shoulder pain picks the side, nobody sleeps well. Explore your options with a 3-month regenerative therapy program.",
         card: "Find out if regenerative therapy is right for your shoulder."
       }
@@ -95,6 +91,7 @@
     "#jr-lp h1,#jr-lp h2,#jr-lp p,#jr-lp li,#jr-lp a,#jr-lp b{font-family:inherit;text-transform:none}",
     "#jr-lp h1{color:#fff;text-align:left}",
     "#jr-lp h2{text-align:left}",
+    "#jr-lp h1.jr-long{font-size:clamp(34px,calc(2.2vw + 22px),54px);line-height:1.08}",
     "@media(max-width:1024px){#jr-lp .jr-top{justify-content:center}}",
     "#jr-lp p{text-align:left}",
     "#jr-lp .jr-card h2,#jr-lp .jr-card>p{text-align:center}",
@@ -108,7 +105,7 @@
     "<main class=\"jr-in jr-main\">",
     "<section>",
     "<p class=\"jr-kick\">{{KICKER}}</p>",
-    "<h1>{{H1}} <span>{{H1B}}</span></h1>",
+    "<h1 class=\"{{H1CLASS}}\">{{H1}} <span>{{H1B}}</span></h1>",
     "<p class=\"jr-sub\">{{SUB}}</p>",
     "<a class=\"jr-btn jr-jump\" href=\"#jr-book\">{{CTA}}</a>",
     "<ul>{{BULLETS}}</ul>",
@@ -133,6 +130,31 @@
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Turns the URL value into plain text: + and %20 become spaces, even if the ad platform encoded it twice.
+  function readHeadline(raw) {
+    var s = String(raw || "");
+    for (var i = 0; i < 2 && /%[0-9a-f]{2}/i.test(s); i++) {
+      try { s = decodeURIComponent(s); } catch (e) { break; }
+    }
+    s = s.replace(/\+/g, " ").replace(/[^\S\n]+/g, " ").replace(/ ?\n+ ?/g, "\n").trim();
+    if (!/[^\s|.,!?-]/.test(s) || /\{\{|\}\}/.test(s)) return CONFIG.defaultHeadline;
+    if (s.length > 110) s = s.slice(0, 110).replace(/\s+\S*$/, "");
+    return s;
+  }
+
+  // First part is white, second part is lavender. A | or line break picks the split; otherwise it's at the first comma, or near the middle.
+  function splitHeadline(s) {
+    var m = s.match(/^([^|\n]+)[|\n]([\s\S]+)$/);
+    if (m) return [m[1].trim(), m[2].replace(/[|\n]+/g, " ").trim()];
+    m = s.match(/^([^,.;:]{8,}[,.;:]) (.{4,})$/);
+    if (m) return [m[1], m[2]];
+    var w = s.replace(/[|\n]+/g, " ").trim().split(" "), cut = 1;
+    for (var i = 1; i < w.length; i++) {
+      if (w.slice(0, i).join(" ").length <= w.slice(i).join(" ").length) cut = i;
+    }
+    return [w.slice(0, cut).join(" "), w.slice(cut).join(" ")];
   }
 
   // GHL wraps custom code in padded, max-width boxes. Clear them so the page runs edge to edge.
@@ -160,6 +182,8 @@
     var known = Object.prototype.hasOwnProperty.call(CONFIG.joints, asked);
     var c = CONFIG.joints[known ? asked : CONFIG.defaultJoint];
 
+    var headline = splitHeadline(readHeadline(params.get("headline")));
+
     // the joint and ad tracking go to the survey, so GHL can save them on the lead
     var pass = new URLSearchParams();
     pass.set("joint", asked || CONFIG.defaultJoint);
@@ -171,7 +195,8 @@
       '" title="survey" data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>';
 
     var map = {
-      BASE: BASE, SURVEY: survey, KICKER: esc(c.kicker), H1: esc(c.h1), H1B: esc(c.h1Accent),
+      BASE: BASE, SURVEY: survey, KICKER: esc(c.kicker), H1: esc(headline[0]), H1B: esc(headline[1]),
+      H1CLASS: headline.join(" ").length > 36 ? "jr-long" : "",
       SUB: esc(c.sub), CARD: esc(c.card), PLAN: esc(CONFIG.plan), CTA: esc(CONFIG.cta),
       BULLETS: CONFIG.bullets.map(function (b) { return "<li>" + CHECK + "<span>" + esc(b) + "</span></li>"; }).join("")
     };

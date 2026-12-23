@@ -8,6 +8,7 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 ```
 
 - **Edit copy:** change `CONFIG` at the top of `page.js`, commit, push. Live in about 10 minutes.
+- **Headline per ad:** add `?headline=Which+side+is+it+tonight?` to the GHL page URL. `+` and `%20` become spaces. No headline shows `defaultHeadline`. Use `|` to choose where the lavender part starts: `Which+side|is+it+tonight?`
 - **Version per ad:** add `?joint=hip`, `?joint=shoulder` or `?joint=hip-shoulder` to the GHL page URL. No value, or an unknown one, shows `defaultJoint`.
 - **Add a joint:** copy a block in `CONFIG.joints` and give it a new key.
 - **Tracking:** `joint`, UTMs, `fbclid`, `gclid` and `ttclid` are passed to the survey URL. To save the joint on the lead, add a hidden survey field with the query key `joint`.
