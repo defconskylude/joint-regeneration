@@ -23,12 +23,39 @@
       "Invite your spouse or partner to join you",
       "Bring a photo ID if you’re coming in person"
     ],
+    clinicTitle: "See What Makes Us Different",
+    clinicKicker: "Inside the Clinic",
+    clinicText: "Get a feel for our space, our team and how we work before you visit.",
+    clinicVideo: "1213723622?h=e82a609329",
+    clinicPoints: [
+      "Personal, unhurried consultations",
+      "Nationally certified provider",
+      "Non-surgical options under one roof"
+    ],
+    videosKicker: "Patient Stories",
     videosTitle: "Hear From Our Patients",
     videos: [
+      { vimeo: "1069071681", name: "Carlos", about: "Knee pain" },
       { vimeo: "1069072200", name: "Howard", about: "Knee pain" },
       { vimeo: "1062987712", name: "Amy", about: "Thumb pain" }
     ],
-    videosNote: "Individual results may vary."
+    videosNote: "Individual results may vary.",
+    reviewsKicker: "Verified Patient Reviews",
+    reviewsTitle: "4.9 Stars From 106 Google Reviews",
+    reviews: [
+      ["Phyllis 4c", "I went to a consultation today with Devon Duplain and felt very confident of my upcoming treatment when I left his office. He & his staff are very friendly & did not hurry my visit. All of my questions were well answered. I highly recommend the office of Devon Duplain for any regeneration care you might need. I will be returning soon."],
+      ["Randy Harrison", "The joint regeneration center of Utah has facilitated an incredible experience for the patient. Caring positive environment starting off with Haley at the reception desk, she is remarkable in every aspect, greetings, phones, documentation and well informed. Devon has such an awesome mannerism, very caring, extremely intelligent and dedicated to doing the injections consistently correctly. I am so happy that I found the Joint regeneration center of Utah. I can now go for walks, hike and bike again, yard work, doing my hobbies. I highly recommend them for knee care."],
+      ["Tawnya Hansen", "Adam was very friendly and had great rapport with both my husband and myself. He really took the time to educate us on all the different options. I feel very confident having this clinic help me address my knee concerns. I have picked a course of treatment that I believe will be beneficial for a longer term than just getting cortisone shots. I feel the staff has excellent people skills and everyone made the experience very positive."],
+      ["Leah Hensley", "Devon was an extremely friendly Dr. with excellent bedside manner. We discussed all my options for treatments. I never felt rushed and left feeling reassured in my choices. Im really glad we checked this place out! I hope others can find relief as well!"],
+      ["Janet Crawford", "My Hylauronic knee injections have helped my knees avoid surgery and pain for years. Just when the pain is getting noticable it is time for my next series of injections. After the series my knees are fine again and I can pretty much enjoy any activity that I want."],
+      ["kagan mateo", "This was the first time I tried laser. The treatment was painless and of short duration. The warming sensation felt really good on my injured wrist and I anticipate the increased mobility will last for several hours. The facility is very clean and staff are very courteous and professional."]
+    ],
+    reviewsLink: ["Read all reviews on Google", "https://www.google.com/maps/place/Joint+Regeneration+Center+of+Utah/@40.629785,-111.8540611,17z/data=!4m6!3m5!1s0x2f04b941fd7cdee3:0x55c923a3d11c6857"],
+    mapKicker: "Visit the Clinic",
+    mapTitle: "6699 S 1300 E, Suite 150, Murray, UT 84121",
+    mapText: "First floor, on the right. Parking is right outside.",
+    mapQuery: "Joint Regeneration Center of Utah, 6699 S 1300 E Suite 150, Murray, UT 84121",
+    mapLink: "Get directions"
   };
 
   var BASE = "https://defconskylude.github.io/joint-regeneration/";
@@ -64,14 +91,30 @@
     "#jr-ty .jr-card h3{font-size:18px;font-weight:700;line-height:1.3;color:#2b1551;padding-top:6px}",
     "#jr-ty .jr-card li p{margin-top:4px;font-size:16px;line-height:1.5;color:#48484a}",
     "#jr-ty .jr-hours{margin-top:24px;padding-top:16px;border-top:1px solid #e9e4f5;font-size:16px;font-weight:600;color:#5a3f88;text-align:center;text-wrap:balance}",
-    "#jr-ty .jr-videos{flex:1;padding-top:8px;padding-bottom:44px}",
-    "#jr-ty .jr-videos h2{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff;text-align:center}",
-    "#jr-ty .jr-vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}",
+    "#jr-ty .jr-sec{padding-top:44px;padding-bottom:44px}",
+    "#jr-ty .jr-alt{background:rgba(255,255,255,.045)}",
+    "#jr-ty .jr-eye{font-size:16px;font-weight:700;color:#e0a3ff}",
+    "#jr-ty .jr-sec h2{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff;margin-top:6px;text-wrap:balance}",
+    "#jr-ty .jr-mid h2,#jr-ty .jr-mid .jr-eye,#jr-ty .jr-mid .jr-lead{text-align:center}",
+    "#jr-ty .jr-lead{margin-top:10px;font-size:18px;color:rgba(255,255,255,.92)}",
     "#jr-ty .jr-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1a0f33}",
     "#jr-ty .jr-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}",
+    "#jr-ty .jr-clinic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}",
+    "#jr-ty .jr-clinic ul{gap:12px;margin-top:20px}",
+    "#jr-ty .jr-clinic li{display:flex;gap:12px;font-size:18px;font-weight:600;line-height:1.4;color:#fff}",
+    "#jr-ty .jr-clinic li svg{flex:none;width:24px;height:24px;margin-top:1px}",
+    "#jr-ty .jr-vids,#jr-ty .jr-revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}",
     "#jr-ty .jr-vids p{margin-top:12px;font-size:16px;color:rgba(255,255,255,.92);text-align:center}",
     "#jr-ty .jr-vids b{font-weight:800;color:#fff}",
-    "#jr-ty .jr-note{margin-top:18px;font-size:14px;color:rgba(255,255,255,.75);text-align:center}",
+    "#jr-ty .jr-note{margin-top:20px;font-size:14px;color:rgba(255,255,255,.75);text-align:center}",
+    "#jr-ty .jr-rev{background:#fff;border-radius:16px;padding:22px}",
+    "#jr-ty .jr-rev .jr-gold{color:#b87400;letter-spacing:2px;font-size:17px;line-height:1}",
+    "#jr-ty .jr-rev p{margin-top:10px;font-size:16px;line-height:1.5;color:#2f2f33}",
+    "#jr-ty .jr-rev b{display:block;margin-top:14px;font-size:16px;font-weight:700;color:#2b1551}",
+    "#jr-ty .jr-rev small{display:block;font-size:14px;color:#5f5f66}",
+    "#jr-ty .jr-link{margin-top:22px;font-size:17px;font-weight:700;text-align:center}",
+    "#jr-ty .jr-link a{color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 4px}",
+    "#jr-ty .jr-map{height:420px;aspect-ratio:auto;margin-top:26px}",
     "#jr-ty .jr-foot{background:rgba(0,0,0,.28)}",
     "#jr-ty .jr-foot .jr-in{padding-top:22px;padding-bottom:26px}",
     "#jr-ty .jr-foot p{color:rgba(255,255,255,.75);font-size:13px;line-height:1.5}",
@@ -83,7 +126,10 @@
     "#jr-ty .jr-main{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:24px}",
     "#jr-ty .jr-copy{display:contents}",
     "#jr-ty .jr-card{order:1;margin-top:24px;padding:24px 20px}#jr-ty .jr-prep{order:2}#jr-ty .jr-doc{order:3}",
-    "#jr-ty .jr-videos{padding-top:4px;padding-bottom:36px}#jr-ty .jr-videos h2{font-size:26px}#jr-ty .jr-vids{grid-template-columns:minmax(0,1fr);gap:24px}",
+    "#jr-ty .jr-sec{padding-top:34px;padding-bottom:34px}#jr-ty .jr-sec h2{font-size:28px}#jr-ty .jr-lead{font-size:17px}#jr-ty .jr-clinic li{font-size:17px}",
+    "#jr-ty .jr-clinic,#jr-ty .jr-vids,#jr-ty .jr-revs{grid-template-columns:minmax(0,1fr);gap:24px}#jr-ty .jr-revs{gap:14px}",
+    "#jr-ty .jr-clinic h2,#jr-ty .jr-clinic .jr-eye,#jr-ty .jr-clinic .jr-lead{text-align:center}",
+    "#jr-ty .jr-map{height:340px}",
     "#jr-ty h1{font-size:clamp(32px,10.4vw,60px)}",
     "#jr-ty .jr-kick{font-size:15px;text-align:center}#jr-ty .jr-sub{font-size:18px}#jr-ty .jr-prep li{font-size:17px}",
     "}"
@@ -106,10 +152,24 @@
     "<p class=\"jr-hours\">{{HOURS}}</p>",
     "</section>",
     "</main>",
-    "<section class=\"jr-in jr-videos\">",
-    "<h2>{{VIDEOSTITLE}}</h2>",
+    "<section class=\"jr-alt\"><div class=\"jr-in jr-sec jr-clinic\">",
+    "<div class=\"jr-frame\">{{CLINICVIDEO}}</div>",
+    "<div><p class=\"jr-eye\">{{CLINICKICKER}}</p><h2>{{CLINICTITLE}}</h2><p class=\"jr-lead\">{{CLINICTEXT}}</p><ul>{{CLINICPOINTS}}</ul></div>",
+    "</div></section>",
+    "<section class=\"jr-in jr-sec jr-mid\">",
+    "<p class=\"jr-eye\">{{VIDEOSKICKER}}</p><h2>{{VIDEOSTITLE}}</h2>",
     "<div class=\"jr-vids\">{{VIDEOS}}</div>",
     "<p class=\"jr-note\">{{VIDEOSNOTE}}</p>",
+    "</section>",
+    "<section class=\"jr-alt\"><div class=\"jr-in jr-sec jr-mid\">",
+    "<p class=\"jr-eye\">{{REVIEWSKICKER}}</p><h2>{{REVIEWSTITLE}}</h2>",
+    "<div class=\"jr-revs\">{{REVIEWS}}</div>",
+    "<p class=\"jr-link\">{{REVIEWSLINK}}</p>",
+    "</div></section>",
+    "<section class=\"jr-in jr-sec jr-mid\">",
+    "<p class=\"jr-eye\">{{MAPKICKER}}</p><h2>{{MAPTITLE}}</h2><p class=\"jr-lead\">{{MAPTEXT}}</p>",
+    "<div class=\"jr-frame jr-map\">{{MAP}}</div>",
+    "<p class=\"jr-link\">{{MAPLINK}}</p>",
     "</section>",
     "<footer class=\"jr-foot\"><div class=\"jr-in\">",
     "<p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p>",
@@ -120,6 +180,19 @@
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function checks(list) {
+    return list.map(function (b) { return "<li>" + CHECK + "<span>" + esc(b) + "</span></li>"; }).join("");
+  }
+
+  function link(text, url) {
+    return "<a href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(text) + "</a>";
+  }
+
+  function player(id, title) {
+    var src = "https://player.vimeo.com/video/" + id + (id.indexOf("?") < 0 ? "?" : "&") + "dnt=1&title=0&byline=0&portrait=0";
+    return "<iframe src=\"" + esc(src) + "\" title=\"" + esc(title) + "\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"fullscreen; picture-in-picture; encrypted-media\" allowfullscreen></iframe>";
   }
 
   // GHL wraps custom code in padded, max-width boxes. Clear them so the page runs edge to edge.
@@ -148,12 +221,20 @@
       STEPS: CONFIG.steps.map(function (s, i) {
         return "<li><span class=\"jr-num\" aria-hidden=\"true\">" + (i + 1) + "</span><div><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></div></li>";
       }).join(""),
-      VIDEOSTITLE: esc(CONFIG.videosTitle), VIDEOSNOTE: esc(CONFIG.videosNote),
+      CLINICKICKER: esc(CONFIG.clinicKicker), CLINICTITLE: esc(CONFIG.clinicTitle), CLINICTEXT: esc(CONFIG.clinicText),
+      CLINICVIDEO: player(CONFIG.clinicVideo, "Inside the clinic"), CLINICPOINTS: checks(CONFIG.clinicPoints),
+      VIDEOSKICKER: esc(CONFIG.videosKicker), VIDEOSTITLE: esc(CONFIG.videosTitle), VIDEOSNOTE: esc(CONFIG.videosNote),
       VIDEOS: CONFIG.videos.map(function (v) {
-        return "<div><div class=\"jr-frame\"><iframe src=\"https://player.vimeo.com/video/" + esc(v.vimeo) + "?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0\" title=\"" + esc(v.name + ", " + v.about) +
-          "\" loading=\"lazy\" allow=\"fullscreen; picture-in-picture; encrypted-media\" allowfullscreen></iframe></div><p><b>" + esc(v.name) + "</b>, " + esc(v.about.toLowerCase()) + "</p></div>";
+        return "<div><div class=\"jr-frame\">" + player(v.vimeo, v.name + ", " + v.about) + "</div><p><b>" + esc(v.name) + "</b>, " + esc(v.about.toLowerCase()) + "</p></div>";
       }).join(""),
-      PREP: CONFIG.prep.map(function (b) { return "<li>" + CHECK + "<span>" + esc(b) + "</span></li>"; }).join("")
+      REVIEWSKICKER: esc(CONFIG.reviewsKicker), REVIEWSTITLE: esc(CONFIG.reviewsTitle), REVIEWSLINK: link(CONFIG.reviewsLink[0], CONFIG.reviewsLink[1]),
+      REVIEWS: CONFIG.reviews.map(function (v) {
+        return "<div class=\"jr-rev\"><span class=\"jr-gold\" role=\"img\" aria-label=\"5 stars\">★★★★★</span><p>" + esc(v[1]) + "</p><b>" + esc(v[0]) + "</b><small>Google review</small></div>";
+      }).join(""),
+      MAPKICKER: esc(CONFIG.mapKicker), MAPTITLE: esc(CONFIG.mapTitle), MAPTEXT: esc(CONFIG.mapText),
+      MAP: "<iframe src=\"https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery) + "&amp;z=15&amp;output=embed\" title=\"Map to the clinic\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\" allowfullscreen></iframe>",
+      MAPLINK: link(CONFIG.mapLink, "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(CONFIG.mapQuery)),
+      PREP: checks(CONFIG.prep)
     };
 
     var font = document.createElement("link");
