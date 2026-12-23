@@ -52,7 +52,7 @@
     "#jr-lp .jr-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}",
     "#jr-lp .jr-logo{display:block;width:230px;height:auto;border-radius:8px}",
     "#jr-lp .jr-main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start;padding-top:12px;padding-bottom:36px}",
-    "#jr-lp .jr-kick{font-weight:700;font-size:17px;color:#e0a3ff}",
+    "#jr-lp .jr-kick{font-weight:700;font-size:17px;color:#fff}",
     "#jr-lp h1{font-weight:900;font-size:clamp(44px,5.6vw,72px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px;text-wrap:balance}",
     "#jr-lp h1 span{color:#e0a3ff;display:block}",
     "#jr-lp .jr-sub{font-size:19px;color:rgba(255,255,255,.92);max-width:34em}",
