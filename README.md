@@ -24,3 +24,14 @@ GHL Custom JS/HTML element on the `/ty` page (full-width section, 0 padding):
 - **Edit copy:** change `CONFIG` at the top of `ty.js`, commit, push.
 - **Send leads here:** in the GHL survey's submit settings, redirect to the `/ty` page URL.
 - **Preview:** `ty/`
+
+## Listicle: 7 questions
+
+GHL Custom JS/HTML element (full-width section, 0 padding):
+```html
+<div id="joint-regeneration-listicle"></div><script src="https://defconskylude.github.io/joint-regeneration/listicle.js"></script>
+```
+
+- **Headline per ad:** `?headline=Your+headline+here`, same rules as the landing page.
+- **Tracking:** the survey URL also gets `lp=listicle`. Add a hidden survey field with the query key `lp` to save it on the lead.
+- **Preview:** `7-questions/`
