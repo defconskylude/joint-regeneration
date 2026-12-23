@@ -61,6 +61,16 @@
       ["kagan mateo", "This was the first time I tried laser. The treatment was painless and of short duration. The warming sensation felt really good on my injured wrist and I anticipate the increased mobility will last for several hours. The facility is very clean and staff are very courteous and professional."]
     ],
     reviewsLink: ["Read all reviews on Google", "https://www.google.com/maps/place/Joint+Regeneration+Center+of+Utah/@40.629785,-111.8540611,17z/data=!4m6!3m5!1s0x2f04b941fd7cdee3:0x55c923a3d11c6857"],
+    photosKicker: "Our Clinic",
+    photosTitle: "Know Where You’re Going",
+    photosText: "Look for the brick building marked 6699. We’re in Suite 150.",
+    photos: [
+      { img: "clinic-building", w: 680, h: 907, alt: "Front entrance of the brick building at 6699 S 1300 E" },
+      { img: "clinic-reception", w: 1000, h: 750, alt: "Reception desk" },
+      { img: "clinic-waiting-1", w: 640, h: 480, alt: "Waiting room with leather chairs" },
+      { img: "clinic-waiting-2", w: 640, h: 480, alt: "Waiting room by the window" },
+      { img: "clinic-treatment", w: 680, h: 907, alt: "Treatment room with chair and ultrasound machine" }
+    ],
     mapKicker: "Visit the Clinic",
     mapTitle: "6699 S 1300 E, Suite 150, Murray, UT 84121",
     mapText: "First floor, on the right. Parking is right outside.",
@@ -139,6 +149,14 @@
     "#jr-ty .jr-prov .jr-note{text-align:left;margin-top:18px;font-size:16px}",
     "#jr-ty .jr-link{margin-top:22px;font-size:17px;font-weight:700;text-align:center}",
     "#jr-ty .jr-link a{color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 4px}",
+    "#jr-ty .jr-pics{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.35fr;grid-template-rows:auto auto;gap:14px;margin-top:26px}",
+    "#jr-ty .jr-pics div{position:relative;border-radius:14px;overflow:hidden;background:#1a0f33}",
+    "#jr-ty .jr-pics img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}",
+    "#jr-ty .jr-pics div:nth-child(1){grid-column:1;grid-row:1/3}",
+    "#jr-ty .jr-pics div:nth-child(2){grid-column:2/4;grid-row:1;aspect-ratio:16/9}",
+    "#jr-ty .jr-pics div:nth-child(3){grid-column:2;grid-row:2;aspect-ratio:4/3}",
+    "#jr-ty .jr-pics div:nth-child(4){grid-column:3;grid-row:2;aspect-ratio:4/3}",
+    "#jr-ty .jr-pics div:nth-child(5){grid-column:4;grid-row:1/3}",
     "#jr-ty .jr-map{height:420px;aspect-ratio:auto;margin-top:26px}",
     "#jr-ty .jr-foot{background:rgba(0,0,0,.28)}",
     "#jr-ty .jr-foot .jr-in{padding-top:22px;padding-bottom:26px}",
@@ -155,6 +173,8 @@
     "#jr-ty .jr-clinic,#jr-ty .jr-two,#jr-ty .jr-vids,#jr-ty .jr-revs{grid-template-columns:minmax(0,1fr);gap:24px}#jr-ty .jr-revs{gap:14px}",
     "#jr-ty .jr-clinic h2,#jr-ty .jr-clinic .jr-eye,#jr-ty .jr-clinic .jr-lead{text-align:center}",
     "#jr-ty .jr-bio{flex-direction:column;gap:18px}#jr-ty .jr-bio h2,#jr-ty .jr-bio .jr-eye,#jr-ty .jr-prov .jr-lead{text-align:center}#jr-ty .jr-bio img{width:200px;height:200px}#jr-ty .jr-prov li{font-size:17px}",
+    "#jr-ty .jr-pics{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px}#jr-ty .jr-pics div:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:4/3}",
+    "#jr-ty .jr-pics div:nth-child(2){grid-column:1/3!important;order:-1}#jr-ty .jr-pics div:nth-child(1),#jr-ty .jr-pics div:nth-child(5){aspect-ratio:3/4!important}#jr-ty .jr-pics div:nth-child(3),#jr-ty .jr-pics div:nth-child(4){order:1}",
     "#jr-ty .jr-map{height:340px}",
     "#jr-ty h1{font-size:clamp(32px,10.4vw,60px)}",
     "#jr-ty .jr-logo{width:250px}#jr-ty .jr-sub{font-size:18px}#jr-ty .jr-prep li{font-size:17px}",
@@ -183,7 +203,7 @@
     "<div><p class=\"jr-eye\">{{CLINICKICKER}}</p><h2>{{CLINICTITLE}}</h2><p class=\"jr-lead\">{{CLINICTEXT}}</p><ul>{{CLINICPOINTS}}</ul></div>",
     "</div></section>",
     "<section class=\"jr-in jr-sec jr-two jr-prov\">",
-    "<div><div class=\"jr-bio\"><img src=\"{{BASE}}img/devon-portrait.webp\" width=\"480\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"Devon Duplain, PA-C\">",
+    "<div><div class=\"jr-bio\"><img data-lazy=\"{{BASE}}img/devon-portrait.webp\" width=\"480\" height=\"480\" decoding=\"async\" alt=\"Devon Duplain, PA-C\">",
     "<div><p class=\"jr-eye\">{{PROVIDERKICKER}}</p><h2>{{PROVIDERTITLE}}</h2></div></div>",
     "<p class=\"jr-lead\">{{PROVIDERTEXT}}</p><ul>{{PROVIDERPOINTS}}</ul><p class=\"jr-note\">{{PROVIDERNOTE}}</p></div>",
     "<div class=\"jr-frame\">{{PROVIDERVIDEO}}</div>",
@@ -199,10 +219,14 @@
     "<p class=\"jr-link\">{{REVIEWSLINK}}</p>",
     "</section>",
     "<section class=\"jr-alt\"><div class=\"jr-in jr-sec jr-mid\">",
+    "<p class=\"jr-eye\">{{PHOTOSKICKER}}</p><h2>{{PHOTOSTITLE}}</h2><p class=\"jr-lead\">{{PHOTOSTEXT}}</p>",
+    "<div class=\"jr-pics\">{{PHOTOS}}</div>",
+    "</div></section>",
+    "<section class=\"jr-in jr-sec jr-mid\">",
     "<p class=\"jr-eye\">{{MAPKICKER}}</p><h2>{{MAPTITLE}}</h2><p class=\"jr-lead\">{{MAPTEXT}}</p>",
     "<div class=\"jr-frame jr-map\">{{MAP}}</div>",
     "<p class=\"jr-link\">{{MAPLINK}}</p>",
-    "</div></section>",
+    "</section>",
     "<footer class=\"jr-foot\"><div class=\"jr-in\">",
     "<p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p>",
     "<p>The treatments offered at this clinic are not approved by the FDA to treat, cure, or prevent any disease or medical condition. Individual results may vary. Consult with our provider to determine if regenerative therapy is appropriate for your condition.</p>",
@@ -225,7 +249,7 @@
   // Shows a small preview image. The real player only loads when someone presses play.
   function player(v, title) {
     return "<button type=\"button\" class=\"jr-play\" data-src=\"" + esc(v.mp4 || v.vimeo) + "\" data-kind=\"" + (v.mp4 ? "mp4" : "vimeo") + "\" data-title=\"" + esc(title) + "\" aria-label=\"Play video: " + esc(title) + "\">" +
-      "<img src=\"" + BASE + "img/" + v.poster + ".webp\" width=\"960\" height=\"540\" loading=\"lazy\" decoding=\"async\" alt=\"\">" +
+      "<img data-lazy=\"" + BASE + "img/" + v.poster + ".webp\" width=\"960\" height=\"540\" decoding=\"async\" alt=\"\">" +
       "<span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3.5v17l14-8.5z\" fill=\"#fff\"/></svg></span></button>";
   }
 
@@ -235,7 +259,7 @@
       el = document.createElement("video");
       el.controls = true;
       el.playsInline = true;
-      el.poster = btn.querySelector("img").src;
+      el.poster = btn.querySelector("img").currentSrc;
       el.src = BASE + src;
     } else {
       el = document.createElement("iframe");
@@ -248,6 +272,22 @@
     btn.parentNode.replaceChild(el, btn);
     if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
     el.focus();
+  }
+
+  // Images and the map load only when they are about to scroll into view. Browsers' own lazy loading starts too early.
+  function lazyLoad(root) {
+    var items = [].slice.call(root.querySelectorAll("[data-lazy]"));
+    function load(el) {
+      el.src = el.getAttribute("data-lazy");
+      el.removeAttribute("data-lazy");
+    }
+    if (!("IntersectionObserver" in window)) { items.forEach(load); return; }
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { seen.unobserve(e.target); load(e.target); }
+      });
+    }, { rootMargin: "350px 0px" });
+    items.forEach(function (el) { seen.observe(el); });
   }
 
   // GHL wraps custom code in padded, max-width boxes. Clear them so the page runs edge to edge.
@@ -288,8 +328,12 @@
       REVIEWS: CONFIG.reviews.map(function (v) {
         return "<div class=\"jr-rev\"><span class=\"jr-gold\" role=\"img\" aria-label=\"5 stars\">★★★★★</span><p>" + esc(v[1]) + "</p><b>" + esc(v[0]) + "</b><small>Google review</small></div>";
       }).join(""),
+      PHOTOSKICKER: esc(CONFIG.photosKicker), PHOTOSTITLE: esc(CONFIG.photosTitle), PHOTOSTEXT: esc(CONFIG.photosText),
+      PHOTOS: CONFIG.photos.map(function (p) {
+        return "<div><img data-lazy=\"" + BASE + "img/" + p.img + ".webp\" width=\"" + p.w + "\" height=\"" + p.h + "\" decoding=\"async\" alt=\"" + esc(p.alt) + "\"></div>";
+      }).join(""),
       MAPKICKER: esc(CONFIG.mapKicker), MAPTITLE: esc(CONFIG.mapTitle), MAPTEXT: esc(CONFIG.mapText),
-      MAP: "<iframe src=\"https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery) + "&amp;z=15&amp;output=embed\" title=\"Map to the clinic\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\" allowfullscreen></iframe>",
+      MAP: "<iframe data-lazy=\"https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery) + "&amp;z=15&amp;output=embed\" title=\"Map to the clinic\" referrerpolicy=\"no-referrer-when-downgrade\" allowfullscreen></iframe>",
       MAPLINK: link(CONFIG.mapLink, "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(CONFIG.mapQuery)),
       PREP: checks(CONFIG.prep)
     };
@@ -312,6 +356,7 @@
       if (btn) play(btn);
     });
     fullBleed(host);
+    lazyLoad(root);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
