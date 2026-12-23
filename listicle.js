@@ -10,7 +10,10 @@
     surveyId: "BbIMmRCN9DJoaI9AHElT",
     defaultHeadline: "7 Questions to Ask If Your Hip or Shoulder *Wakes You Up at Night*",
     // Photos for questions, by number: { 2: { img: "file-in-img-folder", alt: "what it shows" } }
-    photos: {},
+    photos: {
+      2: { img: "li-q2", alt: "Older man lying awake at night, holding his sore shoulder" },
+      4: { img: "li-q4", alt: "Older woman holding her sore shoulder as she reaches for a mug" }
+    },
     videos: [
       { vimeo: "1069071681", poster: "v-carlos", name: "Carlos, knee pain.", text: "At 66, he wanted to act before it got worse." },
       { vimeo: "1062982436?h=9150d889e6", poster: "v-james", name: "James, back pain.", text: "Surgery was “definitely not something I wanted to do.”" },
