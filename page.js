@@ -83,7 +83,7 @@
     "#jr-lp .jr-logo{width:180px}",
     "#jr-lp .jr-main{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:8px}",
     "#jr-lp h1{font-size:clamp(38px,11.6vw,60px)}",
-    "#jr-lp .jr-kick{font-size:15px}#jr-lp .jr-sub{font-size:18px}#jr-lp li{font-size:17px}",
+    "#jr-lp .jr-kick{font-size:15px;text-align:center}#jr-lp .jr-sub{font-size:18px}#jr-lp li{font-size:17px}",
     "#jr-lp .jr-jump{display:block;margin-top:20px}",
     "#jr-lp .jr-card{padding:24px 20px}",
     "#jr-lp .jr-survey{margin-left:-20px;margin-right:-20px}",
