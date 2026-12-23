@@ -37,3 +37,13 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 - **Question photos:** save two sizes to `img/`, `name.webp` (1200x750) and `name-m.webp` (760x475, phones), then list them in `CONFIG.photos`.
 - **Tracking:** the survey URL also gets `lp=listicle`. Add a hidden survey field with the query key `lp` to save it on the lead.
 - **Preview:** `7-questions/`
+
+## Visitor tracking
+
+`track.js` sends visits from all three pages to PostHog. Paste the project token into `TOKEN` at the top to turn it on. With no token, nothing loads.
+
+- **Not Microsoft Clarity or Hotjar:** Clarity's terms rule out health care content, and Hotjar is reported not to sign a HIPAA agreement.
+- **Privacy:** no cookies, visitor profiles, session recordings or survey answers. Ad click IDs and the `joint` tag are masked.
+- **PostHog settings:** turn on "Enable cookieless tracking" (events are dropped without it), set IP data capture to discard, and list the three page URLs under Heatmap capture URLs.
+- **Events:** `section_reached`, `section_time`, `scroll_depth`, `page_hidden` (last section seen), `button_clicked`, `video_played`, `tap_list_used`, `survey_started`, `lead_thank_you_page`.
+- **Skip your own visits:** open a page once with `?notrack=1`. Undo with `?notrack=0`. The GHL editor and GitHub previews are never counted.

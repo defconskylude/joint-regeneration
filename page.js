@@ -208,6 +208,18 @@
     var s = document.createElement("script");
     s.src = "https://link.msgsndr.com/js/form_embed.js";
     document.body.appendChild(s);
+
+    // Tracking waits for the page to finish loading, 3 seconds at most, so it never slows the page.
+    var tracking = false;
+    function track() {
+      if (tracking) return;
+      tracking = true;
+      var t = document.createElement("script");
+      t.src = BASE + "track.js";
+      document.body.appendChild(t);
+    }
+    if (document.readyState === "complete") track();
+    else { window.addEventListener("load", track); setTimeout(track, 3000); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
