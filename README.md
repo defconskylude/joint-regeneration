@@ -40,10 +40,9 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 
 ## Visitor tracking
 
-`track.js` sends visits from all three pages to PostHog. Paste the project token into `TOKEN` at the top to turn it on. With no token, nothing loads.
+`track.js` sends visits from all three pages to our own collector. Put the collector's address in `API` at the top to turn it on. With no address, nothing is sent.
 
-- **Not Microsoft Clarity or Hotjar:** Clarity's terms rule out health care content, and Hotjar is reported not to sign a HIPAA agreement.
-- **Privacy:** no cookies, visitor profiles, session recordings or survey answers. Ad click IDs and the `joint` tag are masked.
-- **PostHog settings:** turn on "Enable cookieless tracking" (events are dropped without it), set IP data capture to discard, and list the three page URLs under Heatmap capture URLs.
-- **Events:** `section_reached`, `section_time`, `scroll_depth`, `page_hidden` (last section seen), `button_clicked`, `video_played`, `tap_list_used`, `survey_started`, `lead_thank_you_page`.
+- **Records:** time on page, sections reached, scroll depth, clicks, mouse resting points, dead and repeated clicks, videos played, survey starts, device, city and ad tags (UTMs).
+- **Never records:** IP addresses, cookies, ad click IDs, session recordings, survey answers, or which option someone taps in a `data-private` area.
 - **Skip your own visits:** open a page once with `?notrack=1`. Undo with `?notrack=0`. The GHL editor and GitHub previews are never counted.
+- **`?heatmap=1`** is used by the dashboard to draw heatmaps on the preview pages.
