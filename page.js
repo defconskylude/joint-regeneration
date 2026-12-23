@@ -42,7 +42,7 @@
   var me = document.currentScript;
   if (me && /page\.js/.test(me.src)) BASE = me.src.replace(/page\.js.*$/, "");
 
-  var CHECK = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#7b5ea7\"/><path d=\"M6.8 12.4l3.5 3.5 7-7.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+  var CHECK = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#ff7a00\"/><path d=\"M6.8 12.4l3.5 3.5 7-7.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
   var CSS = [
     "#jr-lp,#jr-lp *{box-sizing:border-box}",
     "#jr-lp{font-family:Inter,-apple-system,\"Segoe UI\",sans-serif;color:#fff;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(900px 620px at 88% 45%,rgba(123,94,167,.6),transparent 70%),#0a0020}",
@@ -77,7 +77,9 @@
     "@media(max-width:860px){",
     "#jr-lp .jr-in{padding-left:20px;padding-right:20px}",
     "#jr-lp .jr-top{display:none}",
-    "#jr-lp .jr-main{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:24px}",
+    "#jr-lp .jr-main{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:24px}",
+    "#jr-lp .jr-copy{display:contents}",
+    "#jr-lp .jr-card{order:1;margin-top:24px}#jr-lp ul{order:2;margin:28px 0 24px}#jr-lp .jr-doc{order:3}",
     "#jr-lp h1{font-size:clamp(38px,11.6vw,60px)}",
     "#jr-lp .jr-kick{font-size:15px;text-align:center}#jr-lp .jr-sub{font-size:18px}#jr-lp li{font-size:17px}",
     "#jr-lp .jr-card{padding:24px 20px}",
@@ -90,7 +92,7 @@
     "@media(max-width:1024px){#jr-lp .jr-top{justify-content:center}}",
     "#jr-lp p{text-align:left}",
     "#jr-lp .jr-card h2,#jr-lp .jr-card>p{text-align:center}",
-    "#jr-lp li{color:#fff}",
+    "#jr-lp li{color:#ff7a00}",
     "#jr-lp .jr-foot p{color:rgba(255,255,255,.75);font-size:13px;line-height:1.5}"
   ].join("\n");
   var HTML = [
@@ -98,7 +100,7 @@
     "<img class=\"jr-logo\" src=\"{{BASE}}img/logo.webp\" alt=\"Joint Regeneration Center of Utah\">",
     "</header>",
     "<main class=\"jr-in jr-main\">",
-    "<section>",
+    "<section class=\"jr-copy\">",
     "<p class=\"jr-kick\">{{KICKER}}</p>",
     "<h1 class=\"{{H1CLASS}}\">{{H1}} <span>{{H1B}}</span></h1>",
     "<p class=\"jr-sub\">{{SUB}}</p>",
