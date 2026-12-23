@@ -92,7 +92,7 @@
     "@media(max-width:1024px){#jr-lp .jr-top{justify-content:center}}",
     "#jr-lp p{text-align:left}",
     "#jr-lp .jr-card h2,#jr-lp .jr-card>p{text-align:center}",
-    "#jr-lp li{color:#ff7a00}",
+    "#jr-lp li{color:#fff}",
     "#jr-lp .jr-foot p{color:rgba(255,255,255,.75);font-size:13px;line-height:1.5}"
   ].join("\n");
   var HTML = [
