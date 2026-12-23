@@ -13,7 +13,12 @@
       { vimeo: "1062982436?h=9150d889e6", poster: "v-james", name: "James, back pain.", text: "Surgery was “definitely not something I wanted to do.”" },
       { vimeo: "1062987712", poster: "v-amy", name: "Amy, thumb pain.", text: "She’s a nurse who didn’t want steroids or surgery." }
     ],
-    checks: ["On Zoom or in person in Murray", "Three-month programs for hip and shoulder pain", "Flexible payment plans available"],
+    checks: [
+      "Your story: what hurts, what you’ve tried and what’s frustrated you",
+      "Your hopes: what you want to get back to doing",
+      "Your options, and whether regenerative therapy makes sense for you",
+      "What outcome is realistic, your next steps and care afterward"
+    ],
     tally: ["", "That’s one trade.", "That’s two trades.", "That’s all three."]
   };
 
@@ -77,6 +82,8 @@
     "#jr-li .ask{background:radial-gradient(900px 620px at 88% 45%,rgba(123,94,167,.6),transparent 70%),#0a0020;color:#fff;padding:56px 0 52px}",
     "#jr-li .ask .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}",
     "#jr-li .ask h2{color:#fff}",
+    "#jr-li .ask .place{font-size:18px;font-weight:700;line-height:1.35;color:#fff}",
+    "#jr-li .ask .place+h2{margin-top:10px}",
     "#jr-li .checks{display:grid;gap:12px}",
     "#jr-li .checks li{display:flex;gap:12px;font-weight:600;font-size:18px;line-height:1.4}",
     "#jr-li .checks svg{flex:none;width:24px;height:24px;margin-top:1px}",
@@ -89,7 +96,7 @@
     "#jr-li .rev p+p{margin-top:10px;font-size:15px;color:rgba(255,255,255,.85)}",
     "#jr-li .card{background:#fff;color:#2b2536;border-radius:20px;padding:28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.4);scroll-margin-top:20px}",
     "#jr-li .card h3{font-size:24px;font-weight:800;line-height:1.22;letter-spacing:-.02em;color:#2b1551;text-align:center;text-wrap:balance;position:relative;z-index:1}",
-    "#jr-li .card>p{font-size:16px;line-height:1.5;color:#48424f;text-align:center;margin-top:10px;position:relative;z-index:1}",
+    "#jr-li .card>p{text-wrap:balance;font-size:16px;line-height:1.5;color:#48424f;text-align:center;margin-top:10px;position:relative;z-index:1}",
     "#jr-li .survey{margin:-20px -24px -46px;min-height:430px}",
     "#jr-li .survey iframe{width:100%;border:0;display:block}",
     "#jr-li .card>p.end{border-top:1px solid #e9e4f5;padding-top:14px;font-weight:600;color:#5a3f88}",
@@ -136,13 +143,13 @@
     "<section class=\"q\" data-q=\"7\"><span class=\"n\" aria-hidden=\"true\">7</span><h2>How would you know if you’re a good fit?</h2><div class=\"flow\" style=\"margin-top:18px\"><p>Not from a web page. Not even this one.</p><p>Someone has to hear your story, examine the joint and look at your imaging. A large tear or a badly worn joint may need a surgeon’s opinion. An honest provider will say so.</p><p>If you are a fit, expect a gradual change over months, not overnight. At the Joint Regeneration Center of Utah in Murray, programs run three months, and the clinic tells patients to look for progress over three to six.</p><div class=\"pace\"><p>So picture yourself six months from now. It’s an ordinary Tuesday. You reach up and grab the cereal. You take the stairs without planning it. You wake up and realize you slept straight through, on <em>that</em> side.</p></div><p>Nobody can promise you that Tuesday. But you can find out whether it’s worth exploring.</p></div></section>",
     "</div>",
     "<section class=\"stories\"><div class=\"wide\"><h2>Three People Who Asked the Same Thing</h2><p class=\"sub\">Different joints, same question: is there something worth trying before surgery?</p><div class=\"vids\">{{VIDEOS}}</div><p class=\"note\">Individual results may vary.</p></div></section>",
-    "<section class=\"ask\"><div class=\"wide two\"><div class=\"flow\"><h2>You’ve Asked the Right Questions. Now Get Answers About Your Joint.</h2>",
+    "<section class=\"ask\"><div class=\"wide two\"><div class=\"flow\"><p class=\"place\">Regenerative Therapy in Murray, UT</p><h2>You’ve Asked the Right Questions. Now Get Answers About Your Joint.</h2>",
     "<p>You know more about your hip or shoulder than you did a few minutes ago. What’s missing is someone looking at yours.</p>",
     "<div class=\"dev\"><img data-lazy=\"{{BASE}}img/devon-portrait.webp\" width=\"480\" height=\"480\" decoding=\"async\" alt=\"Devon Duplain, PA-C\"><div><b>Devon Duplain, PA-C</b><span><em aria-hidden=\"true\">★★★★★</em> Clinic rated 4.9 from 106 Google reviews</span></div></div>",
-    "<p>That’s what the consultation is for. You’ll meet with Devon Duplain, PA-C, who often spends 40 to 45 minutes on a first visit. He goes over your history and imaging, tells you whether regenerative therapy makes sense for you, and answers your questions.</p>",
-    "<ul class=\"checks\">{{CHECKS}}</ul><p>If it isn’t right for you, that’s worth knowing too.</p>",
+    "<p>That’s what the free consultation is for. You’ll meet with Devon Duplain, PA-C, who often spends 40 to 45 minutes on a first visit. He’ll listen first. Then you’ll talk through:</p>",
+    "<ul class=\"checks\">{{CHECKS}}</ul><p>Meet on Zoom or in person at the Murray clinic. Programs run three months, and flexible payment plans are available.</p><p>If it isn’t right for you, that’s worth knowing too.</p>",
     "<div class=\"rev\"><p>“He &amp; his staff are very friendly &amp; did not hurry my visit. All of my questions were well answered.”</p><p>Phyllis 4c, Google review</p></div></div>",
-    "<div class=\"card\" id=\"jr-survey\"><h3>See if regenerative therapy is worth exploring for your hip or shoulder.</h3><p>Answer a few quick questions below, and the team will reach out within one business day.</p><div class=\"survey\"></div><p class=\"end\">No obligation.</p></div>",
+    "<div class=\"card\" id=\"jr-survey\"><h3>See if regenerative therapy is worth exploring for your hip or shoulder.</h3><p>Answer a few quick questions below to request your free consultation. The team will reach out within one business day.</p><div class=\"survey\"></div><p class=\"end\">Free consultation. No obligation.</p></div>",
     "</div></section></main>",
     "<footer class=\"foot\"><div class=\"wide\"><p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p><p>The treatments offered at this clinic are not approved by the FDA to treat, cure, or prevent any disease or medical condition. Individual results may vary. Consult with our provider to determine if regenerative therapy is appropriate for your condition.</p><p>Stem cell notice required by Utah Law (§ 58-1-512): This health care practitioner performs one or more stem cell therapies that have not yet been approved by the United States Food and Drug Administration. You are encouraged to consult with your primary care provider before undergoing a stem cell therapy. <a href=\"https://regenerationutah.com/stem-cell-disclosure\">Full Stem Cell Disclosure</a></p></div></footer>",
     "<div class=\"go\"><a href=\"#jr-survey\">See if it’s right for you</a></div>"
