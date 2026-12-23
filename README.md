@@ -13,3 +13,14 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 - **Add a joint:** copy a block in `CONFIG.joints` and give it a new key.
 - **Tracking:** `joint`, UTMs, `fbclid`, `gclid` and `ttclid` are passed to the survey URL. To save the joint on the lead, add a hidden survey field with the query key `joint`.
 - **Preview:** `hip-shoulder-lp.html`
+
+## Thank-you page
+
+GHL Custom JS/HTML element on the `/ty` page (full-width section, 0 padding):
+```html
+<div id="joint-regeneration-ty"></div><script src="https://defconskylude.github.io/joint-regeneration/ty.js"></script>
+```
+
+- **Edit copy:** change `CONFIG` at the top of `ty.js`, commit, push.
+- **Send leads here:** in the GHL survey's submit settings, redirect to the `/ty` page URL.
+- **Preview:** `ty/`
