@@ -26,18 +26,28 @@
     clinicTitle: "See What Makes Us Different",
     clinicKicker: "Inside the Clinic",
     clinicText: "Get a feel for our space, our team and how we work before you visit.",
-    clinicVideo: "1213723622?h=e82a609329",
+    clinicVideo: { vimeo: "1213723622?h=e82a609329", poster: "v-clinic" },
     clinicPoints: [
       "Personal, unhurried consultations",
       "Nationally certified provider",
       "Non-surgical options under one roof"
     ],
+    providerKicker: "Clinical Providers",
+    providerTitle: "Meet Devon Duplain, PA-C",
+    providerText: "Devon is the clinic’s leading full-time provider. He listens to your history, does the exam and answers your questions.",
+    providerPoints: [
+      "10+ years in nonsurgical joint care",
+      "Nationally certified by the NCCPA",
+      "Often spends 40 to 45 minutes on a first consultation"
+    ],
+    providerNote: "Outside the clinic, he loves camping with his wife and son.",
+    providerVideo: { mp4: "video/devon.mp4", poster: "v-devon" },
     videosKicker: "Patient Stories",
     videosTitle: "Hear From Our Patients",
     videos: [
-      { vimeo: "1069071681", name: "Carlos", about: "Knee pain" },
-      { vimeo: "1069072200", name: "Howard", about: "Knee pain" },
-      { vimeo: "1062987712", name: "Amy", about: "Thumb pain" }
+      { vimeo: "1069071681", poster: "v-carlos", name: "Carlos", about: "Knee pain" },
+      { vimeo: "1069072200", poster: "v-howard", name: "Howard", about: "Knee pain" },
+      { vimeo: "1062987712", poster: "v-amy", name: "Amy", about: "Thumb pain" }
     ],
     videosNote: "Individual results may vary.",
     reviewsKicker: "Verified Patient Reviews",
@@ -104,6 +114,19 @@
     "#jr-ty .jr-clinic ul{gap:12px;margin-top:20px}",
     "#jr-ty .jr-clinic li{display:flex;gap:12px;font-size:18px;font-weight:600;line-height:1.4;color:#fff}",
     "#jr-ty .jr-clinic li svg{flex:none;width:24px;height:24px;margin-top:1px}",
+    "#jr-ty .jr-play{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;display:block}",
+    "#jr-ty .jr-play img{width:100%;height:100%;object-fit:cover;display:block}",
+    "#jr-ty .jr-play span{position:absolute;top:50%;left:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#ff7a00;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transition:transform .15s}",
+    "#jr-ty .jr-play:hover span{transform:scale(1.07)}",
+    "#jr-ty .jr-play:focus-visible{outline:3px solid #e0a3ff;outline-offset:-3px}",
+    "#jr-ty .jr-play svg{width:28px;height:28px;margin-left:4px}",
+    "#jr-ty .jr-frame video{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;display:block}",
+    "#jr-ty .jr-bio{display:flex;gap:22px;align-items:center}",
+    "#jr-ty .jr-bio img{flex:none;width:150px;height:150px;border-radius:16px;display:block}",
+    "#jr-ty .jr-prov ul{gap:12px;margin-top:20px}",
+    "#jr-ty .jr-prov li{display:flex;gap:12px;font-size:18px;font-weight:600;line-height:1.4;color:#fff}",
+    "#jr-ty .jr-prov li svg{flex:none;width:24px;height:24px;margin-top:1px}",
+    "#jr-ty .jr-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}",
     "#jr-ty .jr-vids,#jr-ty .jr-revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}",
     "#jr-ty .jr-vids p{margin-top:12px;font-size:16px;color:rgba(255,255,255,.92);text-align:center}",
     "#jr-ty .jr-vids b{font-weight:800;color:#fff}",
@@ -113,6 +136,7 @@
     "#jr-ty .jr-rev p{margin-top:10px;font-size:16px;line-height:1.5;color:#2f2f33}",
     "#jr-ty .jr-rev b{display:block;margin-top:14px;font-size:16px;font-weight:700;color:#2b1551}",
     "#jr-ty .jr-rev small{display:block;font-size:14px;color:#5f5f66}",
+    "#jr-ty .jr-prov .jr-note{text-align:left;margin-top:18px;font-size:16px}",
     "#jr-ty .jr-link{margin-top:22px;font-size:17px;font-weight:700;text-align:center}",
     "#jr-ty .jr-link a{color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 4px}",
     "#jr-ty .jr-map{height:420px;aspect-ratio:auto;margin-top:26px}",
@@ -128,8 +152,9 @@
     "#jr-ty .jr-copy{display:contents}",
     "#jr-ty .jr-card{order:1;margin-top:24px;padding:24px 20px}#jr-ty .jr-prep{order:2}#jr-ty .jr-doc{order:3}",
     "#jr-ty .jr-sec{padding-top:34px;padding-bottom:34px}#jr-ty .jr-sec h2{font-size:28px}#jr-ty .jr-lead{font-size:17px}#jr-ty .jr-clinic li{font-size:17px}",
-    "#jr-ty .jr-clinic,#jr-ty .jr-vids,#jr-ty .jr-revs{grid-template-columns:minmax(0,1fr);gap:24px}#jr-ty .jr-revs{gap:14px}",
+    "#jr-ty .jr-clinic,#jr-ty .jr-two,#jr-ty .jr-vids,#jr-ty .jr-revs{grid-template-columns:minmax(0,1fr);gap:24px}#jr-ty .jr-revs{gap:14px}",
     "#jr-ty .jr-clinic h2,#jr-ty .jr-clinic .jr-eye,#jr-ty .jr-clinic .jr-lead{text-align:center}",
+    "#jr-ty .jr-bio{flex-direction:column;gap:18px}#jr-ty .jr-bio h2,#jr-ty .jr-bio .jr-eye,#jr-ty .jr-prov .jr-lead{text-align:center}#jr-ty .jr-bio img{width:200px;height:200px}#jr-ty .jr-prov li{font-size:17px}",
     "#jr-ty .jr-map{height:340px}",
     "#jr-ty h1{font-size:clamp(32px,10.4vw,60px)}",
     "#jr-ty .jr-logo{width:250px}#jr-ty .jr-sub{font-size:18px}#jr-ty .jr-prep li{font-size:17px}",
@@ -143,7 +168,7 @@
     "<p class=\"jr-sub\">{{SUB}}</p>",
     "<div class=\"jr-prep\"><h2>{{PREPTITLE}}</h2><ul>{{PREP}}</ul></div>",
     "<div class=\"jr-doc\">",
-    "<img src=\"{{BASE}}img/devon.webp\" alt=\"Devon Duplain, PA-C\">",
+    "<img src=\"{{BASE}}img/devon.webp\" width=\"64\" height=\"64\" decoding=\"async\" alt=\"Devon Duplain, PA-C\">",
     "<div><b>Devon Duplain, PA-C</b><span class=\"jr-stars\" aria-hidden=\"true\">★★★★★</span> 4.9 from 106 Google reviews</div>",
     "</div>",
     "</section>",
@@ -157,21 +182,27 @@
     "<div class=\"jr-frame\">{{CLINICVIDEO}}</div>",
     "<div><p class=\"jr-eye\">{{CLINICKICKER}}</p><h2>{{CLINICTITLE}}</h2><p class=\"jr-lead\">{{CLINICTEXT}}</p><ul>{{CLINICPOINTS}}</ul></div>",
     "</div></section>",
-    "<section class=\"jr-in jr-sec jr-mid\">",
+    "<section class=\"jr-in jr-sec jr-two jr-prov\">",
+    "<div><div class=\"jr-bio\"><img src=\"{{BASE}}img/devon-portrait.webp\" width=\"480\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"Devon Duplain, PA-C\">",
+    "<div><p class=\"jr-eye\">{{PROVIDERKICKER}}</p><h2>{{PROVIDERTITLE}}</h2></div></div>",
+    "<p class=\"jr-lead\">{{PROVIDERTEXT}}</p><ul>{{PROVIDERPOINTS}}</ul><p class=\"jr-note\">{{PROVIDERNOTE}}</p></div>",
+    "<div class=\"jr-frame\">{{PROVIDERVIDEO}}</div>",
+    "</section>",
+    "<section class=\"jr-alt\"><div class=\"jr-in jr-sec jr-mid\">",
     "<p class=\"jr-eye\">{{VIDEOSKICKER}}</p><h2>{{VIDEOSTITLE}}</h2>",
     "<div class=\"jr-vids\">{{VIDEOS}}</div>",
     "<p class=\"jr-note\">{{VIDEOSNOTE}}</p>",
-    "</section>",
-    "<section class=\"jr-alt\"><div class=\"jr-in jr-sec jr-mid\">",
+    "</div></section>",
+    "<section class=\"jr-in jr-sec jr-mid\">",
     "<p class=\"jr-eye\">{{REVIEWSKICKER}}</p><h2>{{REVIEWSTITLE}}</h2>",
     "<div class=\"jr-revs\">{{REVIEWS}}</div>",
     "<p class=\"jr-link\">{{REVIEWSLINK}}</p>",
-    "</div></section>",
-    "<section class=\"jr-in jr-sec jr-mid\">",
+    "</section>",
+    "<section class=\"jr-alt\"><div class=\"jr-in jr-sec jr-mid\">",
     "<p class=\"jr-eye\">{{MAPKICKER}}</p><h2>{{MAPTITLE}}</h2><p class=\"jr-lead\">{{MAPTEXT}}</p>",
     "<div class=\"jr-frame jr-map\">{{MAP}}</div>",
     "<p class=\"jr-link\">{{MAPLINK}}</p>",
-    "</section>",
+    "</div></section>",
     "<footer class=\"jr-foot\"><div class=\"jr-in\">",
     "<p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p>",
     "<p>The treatments offered at this clinic are not approved by the FDA to treat, cure, or prevent any disease or medical condition. Individual results may vary. Consult with our provider to determine if regenerative therapy is appropriate for your condition.</p>",
@@ -191,9 +222,32 @@
     return "<a href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(text) + "</a>";
   }
 
-  function player(id, title) {
-    var src = "https://player.vimeo.com/video/" + id + (id.indexOf("?") < 0 ? "?" : "&") + "dnt=1&title=0&byline=0&portrait=0";
-    return "<iframe src=\"" + esc(src) + "\" title=\"" + esc(title) + "\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"fullscreen; picture-in-picture; encrypted-media\" allowfullscreen></iframe>";
+  // Shows a small preview image. The real player only loads when someone presses play.
+  function player(v, title) {
+    return "<button type=\"button\" class=\"jr-play\" data-src=\"" + esc(v.mp4 || v.vimeo) + "\" data-kind=\"" + (v.mp4 ? "mp4" : "vimeo") + "\" data-title=\"" + esc(title) + "\" aria-label=\"Play video: " + esc(title) + "\">" +
+      "<img src=\"" + BASE + "img/" + v.poster + ".webp\" width=\"960\" height=\"540\" loading=\"lazy\" decoding=\"async\" alt=\"\">" +
+      "<span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3.5v17l14-8.5z\" fill=\"#fff\"/></svg></span></button>";
+  }
+
+  function play(btn) {
+    var src = btn.getAttribute("data-src"), title = btn.getAttribute("data-title"), el;
+    if (btn.getAttribute("data-kind") === "mp4") {
+      el = document.createElement("video");
+      el.controls = true;
+      el.playsInline = true;
+      el.poster = btn.querySelector("img").src;
+      el.src = BASE + src;
+    } else {
+      el = document.createElement("iframe");
+      el.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      el.allowFullscreen = true;
+      el.referrerPolicy = "strict-origin-when-cross-origin";
+      el.src = "https://player.vimeo.com/video/" + src + (src.indexOf("?") < 0 ? "?" : "&") + "autoplay=1&dnt=1&title=0&byline=0&portrait=0";
+    }
+    el.title = title;
+    btn.parentNode.replaceChild(el, btn);
+    if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+    el.focus();
   }
 
   // GHL wraps custom code in padded, max-width boxes. Clear them so the page runs edge to edge.
@@ -224,9 +278,11 @@
       }).join(""),
       CLINICKICKER: esc(CONFIG.clinicKicker), CLINICTITLE: esc(CONFIG.clinicTitle), CLINICTEXT: esc(CONFIG.clinicText),
       CLINICVIDEO: player(CONFIG.clinicVideo, "Inside the clinic"), CLINICPOINTS: checks(CONFIG.clinicPoints),
+      PROVIDERKICKER: esc(CONFIG.providerKicker), PROVIDERTITLE: esc(CONFIG.providerTitle), PROVIDERTEXT: esc(CONFIG.providerText),
+      PROVIDERPOINTS: checks(CONFIG.providerPoints), PROVIDERNOTE: esc(CONFIG.providerNote), PROVIDERVIDEO: player(CONFIG.providerVideo, "Devon Duplain, PA-C"),
       VIDEOSKICKER: esc(CONFIG.videosKicker), VIDEOSTITLE: esc(CONFIG.videosTitle), VIDEOSNOTE: esc(CONFIG.videosNote),
       VIDEOS: CONFIG.videos.map(function (v) {
-        return "<div><div class=\"jr-frame\">" + player(v.vimeo, v.name + ", " + v.about) + "</div><p><b>" + esc(v.name) + "</b>, " + esc(v.about.toLowerCase()) + "</p></div>";
+        return "<div><div class=\"jr-frame\">" + player(v, v.name + ", " + v.about) + "</div><p><b>" + esc(v.name) + "</b>, " + esc(v.about.toLowerCase()) + "</p></div>";
       }).join(""),
       REVIEWSKICKER: esc(CONFIG.reviewsKicker), REVIEWSTITLE: esc(CONFIG.reviewsTitle), REVIEWSLINK: link(CONFIG.reviewsLink[0], CONFIG.reviewsLink[1]),
       REVIEWS: CONFIG.reviews.map(function (v) {
@@ -251,6 +307,10 @@
     root.innerHTML = HTML.replace(/\{\{(\w+)\}\}/g, function (_, k) { return map[k]; });
     host.innerHTML = "";
     host.appendChild(root);
+    root.addEventListener("click", function (e) {
+      var btn = e.target.closest(".jr-play");
+      if (btn) play(btn);
+    });
     fullBleed(host);
   }
 
