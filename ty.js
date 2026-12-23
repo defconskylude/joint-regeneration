@@ -6,7 +6,7 @@
  */
 (function () {
   var CONFIG = {
-    kicker: "Joint Regeneration Center of Utah",
+    logoAlt: "Joint Regeneration Center of Utah",
     h1: ["Thank you.", "Your request is in."],
     sub: "Our team will reach out within one business day to set up your consultation, on Zoom or in person. Keep an eye on your phone and email.",
     nextTitle: "What Happens Next",
@@ -70,7 +70,8 @@
     "#jr-ty ul,#jr-ty ol{list-style:none;display:grid}",
     "#jr-ty .jr-in{width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}",
     "#jr-ty .jr-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start;padding-top:40px;padding-bottom:36px}",
-    "#jr-ty .jr-kick{font-weight:700;font-size:17px;color:#fff}",
+    "#jr-ty .jr-logo{display:block;width:290px;max-width:100%;height:auto;padding:11px 16px;background:#fff;border-radius:10px;margin:0 0 20px}",
+    "@media(max-width:860px){#jr-ty .jr-logo{margin-left:auto;margin-right:auto}}",
     "#jr-ty h1{font-weight:900;font-size:clamp(44px,5.6vw,72px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px;color:#fff;text-wrap:balance}",
     "#jr-ty h1 span{color:#e0a3ff;display:block}",
     "#jr-ty .jr-sub{font-size:19px;color:rgba(255,255,255,.92);max-width:34em}",
@@ -131,13 +132,13 @@
     "#jr-ty .jr-clinic h2,#jr-ty .jr-clinic .jr-eye,#jr-ty .jr-clinic .jr-lead{text-align:center}",
     "#jr-ty .jr-map{height:340px}",
     "#jr-ty h1{font-size:clamp(32px,10.4vw,60px)}",
-    "#jr-ty .jr-kick{font-size:15px;text-align:center}#jr-ty .jr-sub{font-size:18px}#jr-ty .jr-prep li{font-size:17px}",
+    "#jr-ty .jr-logo{width:250px}#jr-ty .jr-sub{font-size:18px}#jr-ty .jr-prep li{font-size:17px}",
     "}"
   ].join("\n");
   var HTML = [
     "<main class=\"jr-in jr-main\">",
     "<section class=\"jr-copy\">",
-    "<p class=\"jr-kick\">{{KICKER}}</p>",
+    "<img class=\"jr-logo\" src=\"{{BASE}}img/logo-clear.webp\" width=\"759\" height=\"100\" alt=\"{{LOGOALT}}\">",
     "<h1>{{H1}} <span>{{H1B}}</span></h1>",
     "<p class=\"jr-sub\">{{SUB}}</p>",
     "<div class=\"jr-prep\"><h2>{{PREPTITLE}}</h2><ul>{{PREP}}</ul></div>",
@@ -216,7 +217,7 @@
     host.setAttribute("data-ready", "1");
 
     var map = {
-      BASE: BASE, KICKER: esc(CONFIG.kicker), H1: esc(CONFIG.h1[0]), H1B: esc(CONFIG.h1[1]), SUB: esc(CONFIG.sub),
+      BASE: BASE, LOGOALT: esc(CONFIG.logoAlt), H1: esc(CONFIG.h1[0]), H1B: esc(CONFIG.h1[1]), SUB: esc(CONFIG.sub),
       NEXTTITLE: esc(CONFIG.nextTitle), HOURS: esc(CONFIG.hours), PREPTITLE: esc(CONFIG.prepTitle),
       STEPS: CONFIG.steps.map(function (s, i) {
         return "<li><span class=\"jr-num\" aria-hidden=\"true\">" + (i + 1) + "</span><div><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></div></li>";
