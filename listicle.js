@@ -7,7 +7,7 @@
  */
 (function () {
   var CONFIG = {
-    surveyId: "BbIMmRCN9DJoaI9AHElT",
+    surveyUrl: "https://api.leadconnectorhq.com/widget/survey/BbIMmRCN9DJoaI9AHElT",
     defaultHeadline: "7 Questions to Ask If Your Hip or Shoulder *Wakes You Up at Night*",
     // Photos for questions, by number. Each needs two files in img/: name.webp (1200 wide) and name-m.webp (760 wide, for phones).
     photos: {
@@ -95,6 +95,7 @@
     "#jr-li .ask{background:radial-gradient(900px 620px at 88% 45%,rgba(123,94,167,.6),transparent 70%),#0a0020;color:#fff;padding:56px 0 52px}",
     "#jr-li .ask .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}",
     "#jr-li .ask h2{color:#fff}",
+    "#jr-li .logo{display:block;width:290px;max-width:100%;height:auto;padding:11px 16px;background:#fff;border-radius:10px;margin-bottom:22px}",
     "#jr-li .ask .place{font-size:18px;font-weight:700;line-height:1.35;color:#fff}",
     "#jr-li .ask .place+h2{margin-top:10px}",
     "#jr-li .checks{display:grid;gap:12px}",
@@ -155,7 +156,7 @@
     "<section class=\"q\" data-q=\"7\"><span class=\"n\" aria-hidden=\"true\">7</span><h2>How would you know if you’re a good fit?</h2><div class=\"flow\" style=\"margin-top:18px\"><p>Not from a web page. Not even this one.</p><p>Someone has to hear your story, examine the joint and look at your imaging. A large tear or a badly worn joint may need a surgeon’s opinion. An honest provider will say so.</p><p>If you are a fit, expect a gradual change over months, not overnight. At the Joint Regeneration Center of Utah in Murray, programs run three months, and the clinic tells patients to look for progress over three to six.</p><div class=\"pace\"><p>So picture yourself six months from now. It’s an ordinary Tuesday. You reach up and grab the cereal. You take the stairs without planning it. You wake up and realize you slept straight through, on <em>that</em> side.</p></div><p>Nobody can promise you that Tuesday. But you can find out whether it’s worth exploring.</p></div></section>",
     "</div>",
     "<section class=\"stories\"><div class=\"wide\"><h2>Three People Who Asked the Same Thing</h2><p class=\"sub\">Different joints, same question: is there something worth trying before surgery?</p><div class=\"vids\">{{VIDEOS}}</div><p class=\"note\">Individual results may vary.</p></div></section>",
-    "<section class=\"ask\"><div class=\"wide two\"><div class=\"flow\"><p class=\"place\">Regenerative Therapy in Murray, UT</p><h2>You’ve Asked the Right Questions. Now Get Answers About Your Joint.</h2>",
+    "<section class=\"ask\"><div class=\"wide two\"><div class=\"flow\"><img class=\"logo\" data-lazy=\"{{BASE}}img/logo-clear.webp\" width=\"759\" height=\"100\" decoding=\"async\" alt=\"Joint Regeneration Center of Utah\"><p class=\"place\">Regenerative Therapy in Murray, UT</p><h2>You’ve Asked the Right Questions. Now Get Answers About Your Joint.</h2>",
     "<p>You know more about your hip or shoulder than you did a few minutes ago. What’s missing is someone looking at yours.</p>",
     "<div class=\"dev\"><img data-lazy=\"{{BASE}}img/devon-portrait.webp\" width=\"480\" height=\"480\" decoding=\"async\" alt=\"Devon Duplain, PA-C\"><div><b>Devon Duplain, PA-C</b><span><em aria-hidden=\"true\">★★★★★</em> Clinic rated 4.9 from 106 Google reviews</span></div></div>",
     "<p>That’s what the free consultation is for. You’ll meet with Devon Duplain, PA-C, who often spends 40 to 45 minutes on a first visit. He’ll listen first. Then you’ll talk through:</p>",
@@ -242,7 +243,30 @@
     document.documentElement.style.setProperty("background", "#ffffff", "important");
   }
 
+  // The GHL script hides the survey until its own setup finishes, which can take many seconds. Show it once it has loaded.
+  function showSurvey(frame) {
+    var loaded = false, tries = 0;
+    frame.addEventListener("load", function () { loaded = true; });
+    var timer = setInterval(function () {
+      tries++;
+      if (loaded || tries > 16) {
+        if (frame.style.visibility === "hidden" || frame.style.position === "absolute") {
+          frame.style.position = "relative";
+          frame.style.left = "auto";
+          frame.style.opacity = "1";
+          frame.style.visibility = "visible";
+          frame.style.pointerEvents = "auto";
+          frame.style.display = "block";
+        }
+        if (!(parseFloat(frame.style.height) > 200)) frame.style.height = "430px";
+      }
+      if (tries > 80) clearInterval(timer);
+    }, 250);
+  }
+
   function loadSurvey(box, params) {
+    var m = CONFIG.surveyUrl.match(/(https:\/\/[a-z0-9.-]+)\/widget\/survey\/([A-Za-z0-9]+)/i);
+    if (!m) return;
     var pass = new URLSearchParams();
     pass.set("joint", (params.get("joint") || "hip-shoulder").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40));
     pass.set("lp", "listicle");
@@ -250,15 +274,16 @@
       if (/^(utm_[a-z_]+|fbclid|gclid|ttclid)$/.test(k)) pass.set(k, v);
     });
     var f = document.createElement("iframe");
-    f.id = CONFIG.surveyId;
+    f.id = m[2];
     f.title = "survey";
     f.setAttribute("scrolling", "no");
     f.setAttribute("data-cookie-consent", "true");
     f.setAttribute("data-cookie-consent-provider", "auto");
-    f.src = "https://api.leadconnectorhq.com/widget/survey/" + CONFIG.surveyId + "?" + pass.toString();
+    f.src = m[1] + "/widget/survey/" + m[2] + "?" + pass.toString();
+    showSurvey(f);
     box.appendChild(f);
     var s = document.createElement("script");
-    s.src = "https://link.msgsndr.com/js/form_embed.js";
+    s.src = /leadconnectorhq/.test(m[1]) ? "https://link.msgsndr.com/js/form_embed.js" : m[1] + "/js/form_embed.js";
     document.body.appendChild(s);
   }
 
