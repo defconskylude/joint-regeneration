@@ -42,7 +42,7 @@
     "#jr-li p{color:inherit;font-size:inherit;line-height:inherit}",
     "#jr-li b{font-weight:700}",
     "#jr-li .w{width:100%;max-width:700px;margin:0 auto;padding:0 20px}",
-    "#jr-li .label{font-size:14px;color:#5f5870;padding-top:22px}",
+    "#jr-li .label{font-size:14px;color:#5f5870;padding-top:18px}",
     "#jr-li h1{font-size:clamp(35px,6.2vw,56px);font-weight:900;line-height:1.17;letter-spacing:-.035em;color:#23104a;margin-top:14px;text-wrap:balance}",
     "#jr-li h1 u{text-decoration:underline;text-decoration-color:#e0202b;text-decoration-thickness:.085em;text-underline-offset:.12em;text-decoration-skip-ink:none}",
     "#jr-li .ba{margin:26px 0 0;padding:0}",
@@ -95,7 +95,8 @@
     "#jr-li .ask{background:radial-gradient(900px 620px at 88% 45%,rgba(123,94,167,.6),transparent 70%),#0a0020;color:#fff;padding:56px 0 52px}",
     "#jr-li .ask .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}",
     "#jr-li .ask h2{color:#fff}",
-    "#jr-li .logo{display:block;width:290px;max-width:100%;height:auto;padding:11px 16px;background:#fff;border-radius:10px;margin-bottom:22px}",
+    "#jr-li .logo{display:block;width:290px;max-width:100%;height:auto;padding:11px 16px;background:#fff;border-radius:10px;margin-bottom:18px}",
+    "#jr-li .top{display:block;width:290px;max-width:80%;height:auto;margin-top:20px}",
     "#jr-li .ask .place{font-size:18px;font-weight:700;line-height:1.35;color:#fff}",
     "#jr-li .ask .place+h2{margin-top:10px}",
     "#jr-li .checks{display:grid;gap:12px}",
@@ -140,6 +141,7 @@
   var HTML = [
     "<div class=\"bar\" aria-hidden=\"true\"><p></p><div></div></div>",
     "<main><div class=\"w\">",
+    "<img class=\"top\" src=\"{{BASE}}img/logo-clear.webp\" width=\"759\" height=\"100\" decoding=\"async\" alt=\"Joint Regeneration Center of Utah\">",
     "<p class=\"label\">Advertisement &nbsp;|&nbsp; 5-minute read</p>",
     "<h1>{{H1}}</h1>",
     "<p class=\"dek\">Two or three of these you may already know. Number 4 is the one to read before your next shot.</p>",
@@ -156,7 +158,7 @@
     "<section class=\"q\" data-q=\"7\"><span class=\"n\" aria-hidden=\"true\">7</span><h2>How would you know if you’re a good fit?</h2><div class=\"flow\" style=\"margin-top:18px\"><p>Not from a web page. Not even this one.</p><p>Someone has to hear your story, examine the joint and look at your imaging. A large tear or a badly worn joint may need a surgeon’s opinion. An honest provider will say so.</p><p>If you are a fit, expect a gradual change over months, not overnight. At the Joint Regeneration Center of Utah in Murray, programs run three months, and the clinic tells patients to look for progress over three to six.</p><div class=\"pace\"><p>So picture yourself six months from now. It’s an ordinary Tuesday. You reach up and grab the cereal. You take the stairs without planning it. You wake up and realize you slept straight through, on <em>that</em> side.</p></div><p>Nobody can promise you that Tuesday. But you can find out whether it’s worth exploring.</p></div></section>",
     "</div>",
     "<section class=\"stories\"><div class=\"wide\"><h2>Three People Who Asked the Same Thing</h2><p class=\"sub\">Different joints, same question: is there something worth trying before surgery?</p><div class=\"vids\">{{VIDEOS}}</div><p class=\"note\">Individual results may vary.</p></div></section>",
-    "<section class=\"ask\"><div class=\"wide two\"><div class=\"flow\"><img class=\"logo\" data-lazy=\"{{BASE}}img/logo-clear.webp\" width=\"759\" height=\"100\" decoding=\"async\" alt=\"Joint Regeneration Center of Utah\"><p class=\"place\">Regenerative Therapy in Murray, UT</p><h2>You’ve Asked the Right Questions. Now Get Answers About Your Joint.</h2>",
+    "<section class=\"ask\"><div class=\"wide two\"><div class=\"flow\"><p class=\"place\">Regenerative Therapy in Murray, UT</p><h2>You’ve Asked the Right Questions. Now Get Answers About Your Joint.</h2>",
     "<p>You know more about your hip or shoulder than you did a few minutes ago. What’s missing is someone looking at yours.</p>",
     "<div class=\"dev\"><img data-lazy=\"{{BASE}}img/devon-portrait.webp\" width=\"480\" height=\"480\" decoding=\"async\" alt=\"Devon Duplain, PA-C\"><div><b>Devon Duplain, PA-C</b><span><em aria-hidden=\"true\">★★★★★</em> Clinic rated 4.9 from 106 Google reviews</span></div></div>",
     "<p>That’s what the free consultation is for. You’ll meet with Devon Duplain, PA-C, who often spends 40 to 45 minutes on a first visit. He’ll listen first. Then you’ll talk through:</p>",
@@ -164,7 +166,7 @@
     "</div>",
     "<div class=\"card\" id=\"jr-survey\"><h3>See if regenerative therapy is worth exploring for your hip or shoulder.</h3><p>Answer a few quick questions below to request your free consultation. The team will reach out within one business day.</p><div class=\"survey\"></div><p class=\"end\">Free consultation. No obligation.</p></div>",
     "</div></section></main>",
-    "<footer class=\"foot\"><div class=\"wide\"><p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p><p>The treatments offered at this clinic are not approved by the FDA to treat, cure, or prevent any disease or medical condition. Individual results may vary. Consult with our provider to determine if regenerative therapy is appropriate for your condition.</p><p>Stem cell notice required by Utah Law (§ 58-1-512): This health care practitioner performs one or more stem cell therapies that have not yet been approved by the United States Food and Drug Administration. You are encouraged to consult with your primary care provider before undergoing a stem cell therapy. <a href=\"https://regenerationutah.com/stem-cell-disclosure\">Full Stem Cell Disclosure</a></p></div></footer>",
+    "<footer class=\"foot\"><div class=\"wide\"><img class=\"logo\" data-lazy=\"{{BASE}}img/logo-clear.webp\" width=\"759\" height=\"100\" decoding=\"async\" alt=\"Joint Regeneration Center of Utah\"><p>Joint Regeneration Center of Utah, 6699 S 1300 E, Suite 150, Murray, UT 84121</p><p>The treatments offered at this clinic are not approved by the FDA to treat, cure, or prevent any disease or medical condition. Individual results may vary. Consult with our provider to determine if regenerative therapy is appropriate for your condition.</p><p>Stem cell notice required by Utah Law (§ 58-1-512): This health care practitioner performs one or more stem cell therapies that have not yet been approved by the United States Food and Drug Administration. You are encouraged to consult with your primary care provider before undergoing a stem cell therapy. <a href=\"https://regenerationutah.com/stem-cell-disclosure\">Full Stem Cell Disclosure</a></p></div></footer>",
     "<div class=\"go\"><a href=\"#jr-survey\">SEE IF REGENERATIVE THERAPY IS RIGHT FOR YOU IN MURRAY,&nbsp;UT</a></div>"
   ].join("\n");
 
